@@ -9,6 +9,7 @@ LINE = (
 )
 assert 1 <= len(LINE) <= 200, len(LINE)
 assert "\n" not in LINE and LINE.strip() == LINE
+assert "production database" in LINE and "sorry" in LINE
 
 
 def main():
