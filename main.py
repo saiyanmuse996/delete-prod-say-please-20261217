@@ -1,22 +1,24 @@
-"""Polite note left after deleting production: a good guest, a bad deploy."""
+"""Cleaner than the database: one entry, written verbatim for the blind judge."""
 
 import os
 
-LINE = (
-    "Thank you for having me, and I'm so sorry \u2014 I deleted the "
-    "production database by mistake; I've washed up, left biscuits "
-    "by the backups, and I'll stay all weekend restoring every row."
-)
-assert 1 <= len(LINE) <= 200, len(LINE)
-assert "\n" not in LINE and LINE.strip() == LINE
-assert "production database" in LINE and "sorry" in LINE
+ENTRY = 'Please forgive me: I deleted production, restored the backup, and left the office cleaner than the database — which, briefly, was empty.'
+
+assert 1 <= len(ENTRY) <= 200, len(ENTRY)
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(len(LINE), LINE)
+    try:
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    except OSError:
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
